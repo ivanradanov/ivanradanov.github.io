@@ -1,4 +1,99 @@
 ---
+@inproceedings{enzymemlir,
+  author = {Moses, William S. and Peng, Mai Jacob and Pal, Avik and Berg, Paul and Sanchez-Ramirez, Sergio and Ivanov, Ivan R. and Kump, Joseph and Dubach, Christophe and Zinenko, Oleksandr},
+  title = {EnzymeMLIR: Combining Domain-Specific Optimizations With Fast Differentiation},
+  year = {2027},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  location = {Salt Lake City, Utah, USA},
+  series = {PPoPP '27},
+  shortname = {PPoPP '27},
+  papertype = {conference},
+
+abbr = {PPoPP '27},
+}
+
+@INPROCEEDINGS {,
+author = { Xiao, Muyao and Domke, Jens and Moses, William S. and Ivanov, Ivan R. and Endo, Toshio },
+booktitle = { SC26-W: Workshops of the International Conference for High Performance Computing, Networking, Storage and Analysis },
+title = {{ JForce: Fortran on AI Hardware via OpenMP Offloading and XLA JIT Compilation }},
+year = {2026},
+volume = {},
+ISSN = {},
+pages = {3244-3254},
+abstract = { Modern accelerators increasingly rely on tensororiented execution units and compiler stacks originally developed for AI workloads, yet Fortran HPC applications cannot readily exploit them through existing toolchains. The OpenMP workdistribute construct defines a restricted class of Fortran array computations whose semantics closely resemble tensor computation graphs. However, executing such regions on domainspecific accelerators still requires bridging the semantic gap between Fortran/OpenMP and tensor compiler infrastructures. We present JForce, a Just-In-Time compilation and execution framework that intercepts the high-level MLIR representation of an OpenMP region, translates it into StableHLO, and compiles it using XLA. JForce delegates tensor computation to XLA while retaining the standard OpenMP runtime for host-device data mapping and integration with the remaining OpenMP code. We evaluate JForce on CPUs, NVIDIA and AMD GPUs and Google TPUs, demonstrating portable execution across heterogeneous backends and competitive performance for sufficiently large or repeatedly executed workloads. },
+keywords = {OpenMP;Fortran;MLIR;StableHLO;XLA;ML Compilers},
+doi = {10.1109/SCW72768.2026.00360},
+url = {https://doi.ieeecomputersociety.org/10.1109/SCW72768.2026.00360},
+publisher = {IEEE Computer Society},
+address = {Los Alamitos, CA, USA},
+month =Nov,
+
+abbr = {WACCPD @ SC '26},
+award = {Distinguished Paper Award},
+}
+
+
+@INPROCEEDINGS {,
+author = { Doerfert, Johannes and McDonough, Ethan Luis and Ivanov, Ivan R. and Sala, Kevin },
+booktitle = { SC26-W: Workshops of the International Conference for High Performance Computing, Networking, Storage and Analysis },
+title = {{ Instrumentor: Customizable and Generic Instrumentation for LLVM }},
+year = {2026},
+volume = {},
+ISSN = {},
+pages = {2510-2517},
+abstract = { Instrumentation-based tools are essential for developing high-performance, efficient, and correct codebases in HPC and AI domains. However, code instrumentation mechanisms remain highly fragmented across compiler infrastructures, and LLVM is no exception. Building these tools usually requires developing custom LLVM passes, a tedious and repetitive task that demands deep knowledge of compiler internals. In this paper, we introduce the LLVM Instrumentor, a generic and customizable LLVM pass that instruments IR driven by userprovided configurations. The Instrumentor, configurable through a JSON file or programmatically, simplifies the development of new instrumentation-based tools by providing a wide coverage of instrumentation features. To demonstrate its versatility and ease of use, we present several instrumentation tools built with just a few lines of JSON configuration and runtime code. },
+keywords = {LLVM;instrumentation;compilers;runtimes;santizers;profiling},
+doi = {10.1109/SCW72768.2026.00289},
+url = {https://doi.ieeecomputersociety.org/10.1109/SCW72768.2026.00289},
+publisher = {IEEE Computer Society},
+address = {Los Alamitos, CA, USA},
+month =Nov,
+
+abbr = {LLVM-HPC @ SC '26},
+}
+
+
+@INPROCEEDINGS {,
+author = { Lupusoru, Razvan A. and Ivanov, Ivan R. and Tan, Zujun },
+booktitle = { SC26-W: Workshops of the International Conference for High Performance Computing, Networking, Storage and Analysis },
+title = {{ Bringing OpenACC to LLVM's Offload Stack: Dialect Contracts, Lowering Boundaries, and a First-Class ACC Runtime }},
+year = {2026},
+volume = {},
+ISSN = {},
+pages = {2495-2503},
+abstract = { OpenACC support in LLVM spans Flang and Clang frontends, an MLIR acc dialect with a growing set of in-dialect transforms, and an in-progress offload runtime. Frontends already parse, check, and lower directives into acc IR. This paper presents the acc dialect's design philosophy and the IR contracts that make further transforms and multi-frontend lowering robust. The transforms built on those contracts never inspect source-language IR details directly; they rely on interface contracts instead. The same mid-level form is shaped so the compiler can discover OpenACC's many implicit aspects, notably data attributes and parallelism, rather than requiring the programmer to prescribe them. We then describe the compiler-runtime lowering boundary: what mid-level transforms decide in MLIR versus what the runtime ABI must understand directly, including rich, possibly non-contiguous language values whose layout is deferred to the runtime. Finally, we present libacctarget, an OpenACC runtime in LLVM Offload that shares infrastructure with libomptarget via libompaccsupport while implementing OpenACC-specific mapping and reference counting, async queues, and map kinds. We evaluate the architecture on a Fortran-first path: a derived-type field-section case study, measurements of implicit data attribution and late privatization on SPECaccel Fortran kernels codes, and the OpenACC V&V suite as an independent probe of which contracts already execute end to end. },
+keywords = {OpenACC;LLVM;MLIR;Flang;GPU offloading;compiler runtime},
+doi = {10.1109/SCW72768.2026.00287},
+url = {https://doi.ieeecomputersociety.org/10.1109/SCW72768.2026.00287},
+publisher = {IEEE Computer Society},
+address = {Los Alamitos, CA, USA},
+month =Nov,
+
+abbr = {LLVM-HPC @ SC '26},
+}
+
+
+@INPROCEEDINGS {,
+author = { Ivanov, Ivan R. },
+booktitle = { SC26-W: Workshops of the International Conference for High Performance Computing, Networking, Storage and Analysis },
+title = {{ GPU Code Generation for OpenACC Kernels Construct in a Modern MLIR-Based Compiler }},
+year = {2026},
+volume = {},
+ISSN = {},
+pages = {2477-2485},
+abstract = { The OpenACC kernels construct asks the compiler to discover and exploit parallelism inside a region that may mix parallel and sequential loops, intervening sequential code, reductions, and control flow that can guard those loops. Mapping such regions to GPUs is harder than compiling the more prescriptive parallel construct. The compiler must decide where synchronization and launch boundaries fall, not only how to schedule a single parallel loop nest. We describe an MLIR-based Fortran OpenACC pipeline with three strategies for kernels: (1) splitting kernels into sequenced host-side device launches; (2) a single cooperative grid with grid-scoped barriers; and (3) launching child grids from a device driver kernel using CUDA dynamic parallelism. The strategies share most of the parallelism-lowering stack and diverge on how parallel loop nests are ordered, synchronized, and bridged. We detail their CUDA mechanisms and mappings, and evaluate them on proxy applications and synthetic benchmarks. },
+keywords = {High performance computing;Parallel programming},
+doi = {10.1109/SCW72768.2026.00285},
+url = {https://doi.ieeecomputersociety.org/10.1109/SCW72768.2026.00285},
+publisher = {IEEE Computer Society},
+address = {Los Alamitos, CA, USA},
+month =Nov,
+
+abbr = {LLVM-HPC @ SC '26},
+}
+
+
 @INPROCEEDINGS {poseidon,
 author = { Qian, Siyuan Brant and Sathia, Vimarsh and Ivanov, Ivan R. and Huckelheim, Jan and Hovland, Paul and Moses, William S. },
 booktitle = { 2026 IEEE/ACM International Symposium on Code Generation and Optimization (CGO) },
@@ -16,6 +111,7 @@ address = {Los Alamitos, CA, USA},
 month =Feb,
 
 abbr = {CGO '26},
+award = {Distinguished Paper Award},
 }
 @INPROCEEDINGS {frugal,
 author = { Zhang, Lingqi and Wang, Tengfei and Huang, Jiajun and Zhuang, Chen and Ivanov, Ivan R. and Chen, Peng and Endo, Toshio and Wahib, Mohamed },
@@ -86,6 +182,7 @@ abstract="To effectively utilize modern HPC clusters, inter-node communication a
 isbn="978-3-031-73370-3",
 
 abbr = {EuroMPI '24},
+award = {Best Paper Award},
 },
 @misc{ivanov2024inputgen,
 title={Input-Gen: Guided Generation of Stateful Inputs for Testing, Tuning, and Training},
